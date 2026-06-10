@@ -25,7 +25,10 @@
     "typescript": "^6"
   },
   "lint-staged": {
-    "*.{ts,tsx}": [
+    "*/packages/**/*": [
+      "bun check"
+    ],
+    "*": [
       "oxfmt --write",
       "oxlint --fix"
     ]

@@ -5,4 +5,5 @@ export default defineConfig({
   tabWidth: 2,
   semi: false,
   singleQuote: true,
+  sortImports: true,
 })

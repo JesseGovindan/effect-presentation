@@ -2,14 +2,15 @@
   "name": "api",
   "type": "module",
   "module": "index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./schemas": "./schemas.ts"
+  },
   "scripts": {
     "check": "tsgo --noEmit",
-    "build": "bun build"
+    "prebuild": "rm -rf dist",
+    "build": "tsgo"
   },
-  "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  }
+  "devDependencies": {},
+  "peerDependencies": {}
 }
