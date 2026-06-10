@@ -1,0 +1,12 @@
+{
+  "name": "slide-deck",
+  "private": true,
+  "type": "module",
+  "module": "index.ts",
+  "scripts": {
+    "check": "tsgo --noEmit",
+    "build": "bun build"
+  },
+  "devDependencies": {},
+  "peerDependencies": {}
+}

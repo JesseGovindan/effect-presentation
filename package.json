@@ -1,0 +1,33 @@
+{
+  "name": "effect-presentation",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "type": "module",
+  "module": "index.ts",
+  "scripts": {
+    "check": "bun --workspaces --parallel check",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "effect": "4.0.0-beta.78"
+  },
+  "devDependencies": {
+    "@typescript/native-preview": "^7.0.0-dev.20260610.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.0.7",
+    "oxfmt": "^0.54.0",
+    "oxlint": "^1.69.0",
+    "oxlint-tsgolint": "^0.23.0"
+  },
+  "peerDependencies": {
+    "typescript": "^6"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "oxfmt --write",
+      "oxlint --fix"
+    ]
+  }
+}
