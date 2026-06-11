@@ -11,7 +11,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "effect": "4.0.0-beta.78"
+    "effect": "4.0.0-beta.79"
   },
   "devDependencies": {
     "@typescript/native-preview": "^7.0.0-dev.20260610.1",
@@ -28,9 +28,11 @@
     "*/packages/**/*": [
       "bun check"
     ],
-    "*": [
-      "oxfmt --write",
+    "*.{ts,tsx}": [
       "oxlint --fix"
+    ],
+    "*": [
+      "oxfmt --write"
     ]
   }
 }

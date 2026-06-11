@@ -10,6 +10,7 @@
     "build": "bun run build.ts"
   },
   "dependencies": {
+    "api": "workspace:*",
     "bun-plugin-tailwind": "^0.1.2",
     "react": "^19",
     "react-dom": "^19",
