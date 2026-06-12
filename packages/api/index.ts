@@ -1,4 +1,5 @@
 import { HttpApi, HttpApiEndpoint, HttpApiGroup } from 'effect/unstable/httpapi'
+import { Conflict } from 'effect/unstable/httpapi/HttpApiError'
 
 import { ChangeSlideRequestSchema, CurrentSlideSchema, FlagSchema } from './schemas.js'
 
@@ -12,6 +13,7 @@ const slideGroup = HttpApiGroup.make('slide')
     HttpApiEndpoint.post('changeSlide', '/', {
       payload: ChangeSlideRequestSchema,
       success: CurrentSlideSchema,
+      error: Conflict,
     }),
   )
   .add(

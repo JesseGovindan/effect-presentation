@@ -1,39 +1,58 @@
 import { api } from 'api'
-import { Effect } from 'effect'
+import { Effect, Layer, pipe } from 'effect'
 import { HttpApiBuilder } from 'effect/unstable/httpapi'
 
-export const slideApiGroup = HttpApiBuilder.group(api, 'slide', (handlers) => {
-  let slideNumber = 1
-  let animationsEnabled = false
-  let soundsEnabled = false
+import { Actor } from './Presenter/Actor'
+import { Settings } from './Presenter/Settings'
+import { SlideDeck } from './Presenter/SlideDeck'
 
-  return handlers
-    .handle('currentSlide', () =>
-      Effect.succeed({
-        title: `Current Slide ${slideNumber}`,
-        hasNext: true,
-        hasPrevious: false,
-      }),
-    )
-    .handle('changeSlide', (request) => {
-      slideNumber = slideNumber + (request.payload.change === 'next' ? 1 : -1)
+export const slideApiGroup = HttpApiBuilder.group(
+  api,
+  'slide',
+  Effect.fn(function* (handlers) {
+    const slideDeck = yield* SlideDeck
+    const actor = yield* Actor
+    const settings = yield* Settings
 
-      return Effect.succeed({
-        title: `Current Slide ${slideNumber}`,
-        hasNext: slideNumber < 5,
-        hasPrevious: slideNumber > 1,
+    const getCurrentSlide = () =>
+      pipe(slideDeck.currentSlide(), ({ slide, hasNext, hasPrevious }) =>
+        Effect.succeed({
+          title: slide.title,
+          hasNext,
+          hasPrevious,
+        }),
+      )
+
+    return handlers
+      .handle('currentSlide', getCurrentSlide)
+
+      .handle(
+        'changeSlide',
+        Effect.fn(function* (request) {
+          if (actor.isPerforming()) {
+            return yield* getCurrentSlide()
+          }
+
+          const { slide, hasNext, hasPrevious } = slideDeck.changeSlide(request.payload.change)
+          yield* Effect.log('Changing slide to', slide.title)
+          yield* actor.perform(slide.actions)
+          yield* Effect.log('Actor performed')
+
+          return {
+            title: slide.title,
+            hasNext,
+            hasPrevious,
+          }
+        }),
+      )
+
+      .handle('setAnimations', ({ payload: { flag } }) => {
+        settings.setAnimationEnabled(flag)
+        return Effect.succeed({ flag: settings.getAnimationEnabled() })
       })
-    })
-    .handle('setAnimations', ({ payload: { flag } }) => {
-      animationsEnabled = flag
-      return Effect.succeed({
-        flag: animationsEnabled,
+      .handle('setSounds', ({ payload: { flag } }) => {
+        settings.setSoundEnabled(flag)
+        return Effect.succeed({ flag: settings.getSoundEnabled() })
       })
-    })
-    .handle('setSounds', ({ payload: { flag } }) => {
-      soundsEnabled = flag
-      return Effect.succeed({
-        flag: soundsEnabled,
-      })
-    })
-})
+  }),
+).pipe(Layer.provide(Layer.mergeAll(SlideDeck.layer, Actor.layer, Settings.layer)))
