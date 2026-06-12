@@ -43,6 +43,9 @@
     },
     "packages/slide-deck": {
       "name": "slide-deck",
+      "dependencies": {
+        "api": "workspace:*",
+      },
     },
   },
   "packages": {
