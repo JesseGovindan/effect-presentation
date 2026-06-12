@@ -1,4 +1,4 @@
-import { useAtom, useAtomSet, useAtomValue } from '@effect/atom-react'
+import { useAtomSet, useAtomValue } from '@effect/atom-react'
 import { flow, Struct } from 'effect'
 
 import './index.css'

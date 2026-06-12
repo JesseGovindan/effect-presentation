@@ -1,5 +1,7 @@
 import { defineConfig } from 'oxlint'
 
 export default defineConfig({
-  rules: {},
+  rules: {
+    'no-unused-vars': 'error',
+  },
 })

@@ -1,4 +1,4 @@
-import { Effect, identity, Layer, Path, Scope } from 'effect'
+import { Effect, Layer, Path } from 'effect'
 import {
   HttpClient,
   HttpClientRequest,
