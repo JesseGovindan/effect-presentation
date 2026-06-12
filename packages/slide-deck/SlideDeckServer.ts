@@ -3,7 +3,7 @@ import { Context, Effect, Layer, Path } from 'effect'
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from 'effect/unstable/http'
 import { HttpApiBuilder } from 'effect/unstable/httpapi'
 
-import { StaticDirectoryConfig } from './config'
+import { StaticDirectoryConfig } from './Config'
 import { slideApiGroup } from './SlideApiGroup'
 
 class LocateFile extends Context.Service<

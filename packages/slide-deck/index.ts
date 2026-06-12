@@ -1,7 +1,7 @@
 import { BunHttpServer, BunRuntime } from '@effect/platform-bun'
 import { Effect, Layer } from 'effect'
 
-import { SlideDeckServerHostnameConfig, SlideDeckServerPortConfig } from './config'
+import { SlideDeckServerHostnameConfig, SlideDeckServerPortConfig } from './Config'
 import { SlideDeckServer } from './SlideDeckServer'
 
 const program = Layer.launch(SlideDeckServer).pipe(
