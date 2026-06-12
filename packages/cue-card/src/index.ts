@@ -8,12 +8,14 @@ import { HttpApiBuilder } from 'effect/unstable/httpapi'
 import index from './index.html'
 import { mockApi } from './mockApi'
 
-const mockRuntime = ManagedRuntime.make(
+const mockApiRuntime = ManagedRuntime.make(
   Layer.mergeAll(
     BunHttpServer.layerHttpServices,
 
     HttpApiBuilder.group(api, 'slide', (handlers) => {
       let slideNumber = 1
+      let animationsEnabled = false
+      let soundsEnabled = false
 
       return handlers
         .handle('currentSlide', () =>
@@ -32,16 +34,18 @@ const mockRuntime = ManagedRuntime.make(
             hasPrevious: slideNumber > 1,
           })
         })
-        .handle('setAnimations', () =>
-          Effect.succeed({
-            flag: false,
-          }),
-        )
-        .handle('setSounds', () =>
-          Effect.succeed({
-            flag: false,
-          }),
-        )
+        .handle('setAnimations', ({ payload: { flag } }) => {
+          animationsEnabled = flag
+          return Effect.succeed({
+            flag: animationsEnabled,
+          })
+        })
+        .handle('setSounds', ({ payload: { flag } }) => {
+          soundsEnabled = flag
+          return Effect.succeed({
+            flag: soundsEnabled,
+          })
+        })
     }),
   ),
 )
@@ -52,19 +56,12 @@ const server = serve({
       return await Effect.gen(function* () {
         const client = yield* mockApi(api)
         const serverRequest = HttpClientRequest.fromWeb(request)
-        return yield* client.execute(serverRequest)
-      }).pipe(
-        Effect.scoped,
-        Effect.flatMap(
-          Effect.fn(function* (response) {
-            return new Response(yield* response.arrayBuffer, {
-              headers: response.headers,
-              status: response.status,
-            })
-          }),
-        ),
-        mockRuntime.runPromise,
-      )
+        const serverResponse = yield* client.execute(serverRequest)
+        return new Response(yield* serverResponse.arrayBuffer, {
+          headers: serverResponse.headers,
+          status: serverResponse.status,
+        })
+      }).pipe(Effect.scoped, mockApiRuntime.runPromise)
     },
 
     // Serve index.html for all unmatched routes.
