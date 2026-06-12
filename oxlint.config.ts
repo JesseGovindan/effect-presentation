@@ -1,3 +1,5 @@
-import { defineConfig } from 'oxfmt'
+import { defineConfig } from 'oxlint'
 
-export default defineConfig({})
+export default defineConfig({
+  rules: {},
+})

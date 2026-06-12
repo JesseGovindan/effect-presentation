@@ -6,4 +6,5 @@ export default defineConfig({
   semi: false,
   singleQuote: true,
   sortImports: true,
+  jsxSingleQuote: true,
 })

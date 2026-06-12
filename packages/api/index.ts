@@ -26,5 +26,6 @@ const slideGroup = HttpApiGroup.make('slide')
       success: FlagSchema,
     }),
   )
+  .prefix('/slide')
 
-export const api = HttpApi.make('Api').add(slideGroup)
+export const api = HttpApi.make('Api').add(slideGroup).prefix('/api')

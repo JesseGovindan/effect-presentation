@@ -12,6 +12,7 @@
   "dependencies": {
     "api": "workspace:*",
     "bun-plugin-tailwind": "^0.1.2",
+    "class-variance-authority": "^0.7.1",
     "react": "^19",
     "react-dom": "^19",
     "tailwindcss": "^4.1.11"
