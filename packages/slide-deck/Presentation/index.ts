@@ -45,7 +45,10 @@ function createHowEffectWorksNode(mutable: Graph.MutableDirectedGraph<Slide, und
       { _tag: 'OpenNewFile', fileName: 'scratch.ts' },
       { _tag: 'VimInsertText', text: `type Thunk<T> = () => T` },
     ],
-    undoActions: [],
+    undoActions: [
+      { _tag: 'Type', text: 'dd:wq\n' },
+      { _tag: 'Type', text: 'nvim\n' },
+    ],
   })
 
   addSlide({
@@ -57,16 +60,22 @@ function createHowEffectWorksNode(mutable: Graph.MutableDirectedGraph<Slide, und
   addSlide({
     title: `Firstly, we usually write code in this simple manner. Here we have a random number which is the result of calling Math.random()`,
     actions: [{ _tag: 'VimInsertText', text: `\n\nconst randomNumber = Math.random()` }],
-    undoActions: [],
+    undoActions: [
+      { _tag: 'Type', text: 'dk' },
+      { _tag: 'Type', text: '$' },
+    ],
   })
 
   addSlide({
-    title: `And then we might want to log this random number a few times, and lets also label them`,
+    title: `And then we might want to log this random number a few times`,
     actions: [
       { _tag: 'VimInsertText', text: "\nconsole.log('randomNumber :', randomNumber)" },
       { _tag: 'VimSaveFile' },
     ],
-    undoActions: [],
+    undoActions: [
+      { _tag: 'Type', text: 'dd' },
+      { _tag: 'Type', text: '$' },
+    ],
   })
 
   addSlide({
@@ -82,17 +91,8 @@ function createHowEffectWorksNode(mutable: Graph.MutableDirectedGraph<Slide, und
       { _tag: 'Combo', text: 'C-[' },
       { _tag: 'VimSaveFile' },
     ],
-    undoActions: [],
+    undoActions: [{ _tag: 'Type', text: 'xjdj' }],
   })
 
   return node
 }
-
-// export const slides: Slide = {
-//   title: 'The power of Effect',
-//   slides: [
-//     HowEffectWorks,
-//     WhyUseEffect,
-//     EffectInUse,
-//   ],
-// }
