@@ -4,7 +4,7 @@
   "type": "module",
   "module": "index.ts",
   "scripts": {
-    "dev": "STATIC_DIRECTORY=../cue-card/dist bun index.ts",
+    "dev": "bun index.ts",
     "check": "tsgo --noEmit",
     "build": "bun build"
   },
