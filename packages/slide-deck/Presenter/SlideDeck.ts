@@ -51,6 +51,7 @@ export class SlideDeck extends Context.Service<
 
         changeSlide: (change) => {
           const delta = change === 'next' ? 1 : -1
+          const previousSlide = slides[index]?.[1]
           index = Math.max(0, Math.min(slides.length - 1, index + delta))
 
           const slide = slides[index]![1]
@@ -59,7 +60,7 @@ export class SlideDeck extends Context.Service<
             slide: {
               ...slide,
               undoActions: [],
-              actions: change === 'next' ? slide.actions : slide.undoActions,
+              actions: change === 'next' ? slide.actions : (previousSlide?.undoActions ?? []),
             },
             hasNext: index < slides.length - 1,
             hasPrevious: index > 0,
